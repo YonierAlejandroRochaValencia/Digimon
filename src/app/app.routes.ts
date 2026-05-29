@@ -3,12 +3,27 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'folder/inbox',
+    redirectTo: 'login',
     pathMatch: 'full',
+  },
+  {
+    path: 'login',
+    loadComponent: () =>
+      import('./login/login.page').then((m) => m.LoginPage),
   },
   {
     path: 'folder/:id',
     loadComponent: () =>
       import('./folder/folder.page').then((m) => m.FolderPage),
+  },
+  {
+    path: 'detail/:id',
+    loadComponent: () =>
+      import('./detail/detail.page').then((m) => m.DetailPage),
+  },
+  {
+    path: 'todo',
+    loadComponent: () =>
+      import('./todo/todo.page').then((m) => m.TodoPage),
   },
 ];

@@ -1,0 +1,61 @@
+.bg-dark {
+  --background: #121212;
+}
+
+.todo-container {
+  padding: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.input-section {
+  margin-bottom: 20px;
+}
+
+.todo-input-item {
+  --background: rgba(255, 255, 255, 0.05);
+  --border-radius: 12px;
+  --padding-start: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+
+  ion-input {
+    color: #fff;
+  }
+
+  ion-button {
+    --color: #38ef7d;
+  }
+}
+
+.todo-list {
+  background: transparent;
+}
+
+.todo-item {
+  --background: rgba(255, 255, 255, 0.03);
+  --border-radius: 10px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+
+  ion-checkbox {
+    --checkbox-background-checked: #38ef7d;
+    --border-color-checked: #38ef7d;
+  }
+
+  ion-label {
+    color: #eee;
+    font-size: 16px;
+    transition: all 0.3s ease;
+
+    &.completed {
+      text-decoration: line-through;
+      color: #666;
+      opacity: 0.6;
+    }
+  }
+}
+
+ion-item-option {
+  border-radius: 0 10px 10px 0;
+}

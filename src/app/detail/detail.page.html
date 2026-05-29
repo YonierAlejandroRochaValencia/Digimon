@@ -1,0 +1,92 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/folder/digimon" text="Volver"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="ion-text-uppercase">{{ digimon ? digimon.name : 'Detalle' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="bg-dark">
+  <div class="detail-container">
+    @if (loading) {
+      <div class="loading-container">
+        <ion-spinner name="crescent" color="primary"></ion-spinner>
+        <p>Cargando detalles de Digimon...</p>
+      </div>
+    }
+
+    @if (error && !loading) {
+      <div class="error-container">
+        <h3>Oops! Algo salió mal</h3>
+        <p>No se pudo cargar la información de este Digimon.</p>
+        <button class="retry-btn" (click)="fetchDetail()">Reintentar</button>
+      </div>
+    }
+
+    @if (digimon && !loading) {
+      <ion-card class="digimon-detail-card">
+        <div class="image-container">
+          <img [src]="digimon.images[0]?.href" [alt]="digimon.name" class="high-res-img" />
+          <div class="id-badge">ID: #{{ digimon.id }}</div>
+        </div>
+
+        <ion-card-header>
+          <div class="badge-row">
+            @for (level of digimon.levels; track level.id) {
+              <ion-badge color="secondary" class="info-badge">{{ level.level }}</ion-badge>
+            }
+            @for (type of digimon.types; track type.id) {
+              <ion-badge color="tertiary" class="info-badge">{{ type.type }}</ion-badge>
+            }
+          </div>
+          <ion-card-title class="stylized-name">{{ digimon.name }}</ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content class="detail-info">
+          @if (digimon.attributes.length > 0) {
+            <div class="section-container">
+              <h3 class="section-title">
+                <ion-icon name="sparkles-outline"></ion-icon> Atributos
+              </h3>
+              <div class="tags-container">
+                @for (attr of digimon.attributes; track attr.id) {
+                  <span class="custom-tag attribute">{{ attr.attribute }}</span>
+                }
+              </div>
+            </div>
+          }
+
+          @if (digimon.fields.length > 0) {
+            <div class="section-container">
+              <h3 class="section-title">
+                <ion-icon name="shield-half-outline"></ion-icon> Campos (Fields)
+              </h3>
+              <div class="fields-list">
+                @for (field of digimon.fields; track field.id) {
+                  <div class="field-item">
+                    @if (field.image) {
+                      <img [src]="field.image" [alt]="field.field" class="field-icon" />
+                    }
+                    <span>{{ field.field }}</span>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+
+          @if (digimon.descriptions.length > 0) {
+            <div class="section-container">
+              <h3 class="section-title">
+                <ion-icon name="flame-outline"></ion-icon> Descripción
+              </h3>
+              <p class="description-text">
+                {{ digimon.descriptions[0]?.description }}
+              </p>
+            </div>
+          }
+        </ion-card-content>
+      </ion-card>
+    }
+  </div>
+</ion-content>

@@ -1,21 +1,84 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
+  <ion-toolbar class="portal-toolbar">
     <ion-buttons slot="start">
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
-    <ion-title>{{ folder }}</ion-title>
+    <ion-title>Portal Digimon</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">{{ folder }}</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="bg-dark">
+  <!-- Refrescar deslizando hacia abajo (Pull-to-Refresh) -->
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content 
+      pullingIcon="chevron-down-circle-outline"
+      pullingText="Desliza para actualizar..."
+      refreshingSpinner="circles"
+      refreshingText="Actualizando Digimons...">
+    </ion-refresher-content>
+  </ion-refresher>
 
-  <div id="container">
-    <strong class="capitalize">{{ folder }}</strong>
-    <p>Explore <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  @if (folder && (folder.toLowerCase() === 'digimon' || folder.toLowerCase() === 'digimons')) {
+    
+    <!-- Título Principal y Subtítulo estilo Portal -->
+    <div class="portal-header">
+      <h1 class="portal-title">LISTA DE DIGIMONS</h1>
+      <p class="portal-subtitle">Selecciona un Digimon para ver su poder de combate</p>
+    </div>
+
+    <!-- Retroalimentación de carga: Skeleton Cards -->
+    @if (loading) {
+      <ion-grid>
+        <ion-row>
+          @for (placeholder of [1,2,3,4,5,6,7,8]; track placeholder) {
+            <ion-col size="12" size-sm="6" size-md="4" size-lg="3">
+              <ion-card class="digimon-skeleton-card">
+                <div class="skeleton-image-wrapper">
+                  <ion-skeleton-text [animated]="true" style="width: 100%; height: 100%;"></ion-skeleton-text>
+                </div>
+                <ion-card-header>
+                  <ion-card-title>
+                    <ion-skeleton-text [animated]="true" style="width: 60%; height: 20px;"></ion-skeleton-text>
+                  </ion-card-title>
+                </ion-card-header>
+              </ion-card>
+            </ion-col>
+          }
+        </ion-row>
+      </ion-grid>
+    }
+
+    <!-- Listado principal de Digimons -->
+    @if (!loading) {
+      <ion-grid class="digimon-grid">
+        <ion-row>
+          @for (digimon of digimons; track digimon.id) {
+            <ion-col size="12" size-sm="6" size-md="4" size-lg="3">
+              <ion-card class="digimon-card" (click)="goToDetail(digimon.name)">
+                <div class="card-image-wrapper">
+                  <img [src]="digimon.image" [alt]="digimon.name" loading="lazy" />
+                  <div class="digimon-id-overlay">#{{ digimon.id }}</div>
+                </div>
+                <ion-card-header class="digimon-card-header">
+                  <ion-card-title class="digimon-name">{{ digimon.name }}</ion-card-title>
+                </ion-card-header>
+              </ion-card>
+            </ion-col>
+          }
+        </ion-row>
+      </ion-grid>
+    }
+
+  } @else {
+    <div id="container">
+      <strong class="capitalize">{{ folder }}</strong>
+      <p>Explore <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+    </div>
+  }
 </ion-content>
+
